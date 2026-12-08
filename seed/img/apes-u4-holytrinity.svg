@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c0392b"/></marker>
+  </defs>
+  <rect width="640" height="520" fill="#fff"/>
+  <text x="320" y="34" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">"Holy Trinity" of the Industrial Revolution</text>
+  <path d="M320,80 L95,430 L545,430 Z" fill="#fdf2e9" stroke="#999" stroke-width="2"/>
+  <circle cx="320" cy="95" r="52" fill="#2c2c2c"/>
+  <text x="320" y="102" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">COAL</text>
+  <circle cx="115" cy="420" r="58" fill="#7f8c8d"/>
+  <text x="115" y="415" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">CAST</text>
+  <text x="115" y="438" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">IRON</text>
+  <circle cx="525" cy="420" r="58" fill="#2471a3"/>
+  <text x="525" y="415" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">STEAM</text>
+  <text x="525" y="438" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">ENGINE</text>
+  <line x1="280" y1="150" x2="155" y2="355" stroke="#c0392b" stroke-width="4" marker-end="url(#a)"/>
+  <line x1="180" y1="445" x2="460" y2="445" stroke="#c0392b" stroke-width="4" marker-end="url(#a)"/>
+  <line x1="485" y1="355" x2="360" y2="150" stroke="#c0392b" stroke-width="4" marker-end="url(#a)"/>
+  <text x="150" y="235" text-anchor="middle" font-size="16" fill="#222"><tspan x="150">Coal is baked into</tspan><tspan x="150" dy="20">COKE to smelt iron</tspan></text>
+  <text x="320" y="480" text-anchor="middle" font-size="16" fill="#222">Iron builds steam engines and rails</text>
+  <text x="528" y="235" text-anchor="middle" font-size="16" fill="#222"><tspan x="528">Engines pump water out</tspan><tspan x="528" dy="20">of coal mines and haul</tspan><tspan x="528" dy="20">coal by train</tspan></text>
+  <text x="320" y="300" text-anchor="middle" font-size="15" font-style="italic" fill="#555"><tspan x="320">Each one makes</tspan><tspan x="320" dy="19">the others cheaper</tspan><tspan x="320" dy="19">→ feedback loop</tspan></text>
+</svg>
