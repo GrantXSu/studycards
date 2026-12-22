@@ -398,11 +398,14 @@ function viewHome() {
   const folder = localStorage.scFolder || '';
   const sort = localStorage.scSort || 'recent';
   const all = [...SETS.values()];
-  const folders = [...new Set(all.map(s => s.folder).filter(Boolean))].sort();
+  const inFolder = s => !folder || s.folder === folder || (s.folder || '').startsWith(folder + '/');
+  const depth = folder ? folder.split('/').length : 0;
+  const folders = [...new Set(all.filter(s => s.folder && inFolder(s) && s.folder !== folder).map(s => s.folder.split('/').slice(0, depth + 1).join('/')))].sort();
+  const crumbs = folder ? folder.split('/').map((p, i, a) => ({ name: p, path: a.slice(0, i + 1).join('/') })) : [];
   const text = s => (s.title + ' ' + (s.description || '') + ' ' + (s.folder || '')).toLowerCase();
   const cardHit = c => ((c.term || '') + ' ' + (c.def || '')).toLowerCase().includes(q);
   const qHit = s => (s.questions || []).some(x => (x.stem + ' ' + (x.choices || []).join(' ') + ' ' + (x.parts || []).map(p => p.q).join(' ')).toLowerCase().includes(q));
-  let list = all.filter(s => (!folder || s.folder === folder) && (!q || text(s).includes(q) || s.cards.some(cardHit) || qHit(s)));
+  let list = all.filter(s => inFolder(s) && (!q || text(s).includes(q) || s.cards.some(cardHit) || qHit(s)));
   const last = s => prog(s.id).last || s.updated || 0;
   list.sort(sort === 'az' ? (a, b) => a.title.localeCompare(b.title) : sort === 'size' ? (a, b) => b.cards.length - a.cards.length : (a, b) => last(b) - last(a));
   const hits = q ? all.flatMap(s => s.cards.filter(cardHit).map(c => ({ s, c }))).slice(0, 40) : [];
@@ -420,7 +423,8 @@ function viewHome() {
   </section>
   <div class="chips">
     <button class="chip ${!folder ? 'on' : ''}" data-f="">All sets</button>
-    ${folders.map(f => `<button class="chip ${folder === f ? 'on' : ''}" data-f="${esc(f)}">${I('folder')} ${esc(f)}</button>`).join('')}
+    ${crumbs.map(c => `<button class="chip on" data-f="${esc(c.path)}">${I('folder')} ${esc(c.name)}</button>`).join(' › ')}
+    ${folders.map(f => `<button class="chip" data-f="${esc(f)}">${I('folder')} ${esc(f.split('/').pop())}</button>`).join('')}
     <select id="sort" title="Sort">
       <option value="recent" ${sort === 'recent' ? 'selected' : ''}>Recently studied</option>
       <option value="az" ${sort === 'az' ? 'selected' : ''}>A–Z</option>
